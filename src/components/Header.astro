@@ -1,0 +1,269 @@
+---
+import { PRODUCT_LINES } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const isActive = (prefix: string) =>
+  prefix === '/' ? pathname === '/' : pathname.startsWith(prefix);
+---
+
+<header class="site-header sticky top-0 z-40">
+  <div class="container-site flex h-[4.5rem] items-center justify-between gap-4">
+
+    <!-- Brand Logo -->
+    <a
+      href="/"
+      class="inline-flex shrink-0 items-center py-2"
+      aria-label="Vasista Enterprise Solutions — Home"
+    >
+      <img
+        src="/images/brand/vasista-logo-dark.svg"
+        alt="Vasista"
+        width="136"
+        height="57"
+        class="h-10 w-auto"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-0.5 lg:flex">
+
+      <!-- Products Dropdown -->
+      <div class="relative" data-nav-dropdown>
+        <button
+          type="button"
+          data-dropdown-btn
+          aria-expanded="false"
+          aria-haspopup="true"
+          class={`inline-flex min-h-[2.5rem] cursor-pointer items-center gap-1.5 rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-[var(--color-tint-gray)] ${
+            isActive('/products') ||
+            isActive('/procurement-management') ||
+            isActive('/dairy-plant-management') ||
+            isActive('/sales-and-distribution-management')
+              ? 'text-[var(--color-brand-primary)]'
+              : 'text-[var(--color-ink)]'
+          }`}
+        >
+          Products
+          <svg class="h-3.5 w-3.5 transition-transform" data-dropdown-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <!-- Mega dropdown -->
+        <div
+          data-dropdown-menu
+          class="invisible absolute left-0 top-full mt-1.5 w-[30rem] rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-4 opacity-0 shadow-xl shadow-black/5 transition-all duration-150"
+        >
+          <p class="mb-2 px-1 text-[0.6875rem] font-bold uppercase tracking-widest text-[var(--color-ink-muted)]">
+            Product Lines
+          </p>
+          <div class="space-y-0.5">
+            {PRODUCT_LINES.map((line) => (
+              <a
+                href={line.href}
+                class="flex items-start gap-3 rounded-[var(--radius-lg)] p-3 transition-colors hover:bg-[var(--color-tint-orange)]"
+              >
+                <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-brand-soft)] border border-[var(--color-brand-border)]">
+                  <svg class="h-4 w-4 text-[var(--color-brand-primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-semibold text-[var(--color-ink)]">{line.name}</span>
+                    <span class="eyebrow-pill text-[10px]">{line.badge}</span>
+                  </div>
+                  <p class="mt-0.5 text-xs leading-relaxed text-[var(--color-ink-muted)]">{line.summary}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div class="mt-3 border-t border-[var(--color-border)] pt-3">
+            <a
+              href="/products/"
+              class="flex w-full items-center justify-between rounded-[var(--radius-md)] bg-[var(--color-brand-soft)] px-3 py-2.5 text-xs font-bold text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-soft-mid)] transition-colors"
+            >
+              <span>View all 3 product lines & 24 modules</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <a
+        href="/about-vasista/"
+        class={`inline-flex min-h-[2.5rem] items-center rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-[var(--color-tint-gray)] ${
+          isActive('/about-vasista') ? 'text-[var(--color-brand-primary)]' : 'text-[var(--color-ink)]'
+        }`}
+      >
+        About
+      </a>
+
+      <!-- Resources Dropdown -->
+      <div class="relative" data-nav-dropdown>
+        <button
+          type="button"
+          data-dropdown-btn
+          aria-expanded="false"
+          aria-haspopup="true"
+          class={`inline-flex min-h-[2.5rem] cursor-pointer items-center gap-1.5 rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-[var(--color-tint-gray)] ${
+            isActive('/resources') || isActive('/blog') || isActive('/brochures') || isActive('/events')
+              ? 'text-[var(--color-brand-primary)]'
+              : 'text-[var(--color-ink)]'
+          }`}
+        >
+          Resources
+          <svg class="h-3.5 w-3.5 transition-transform" data-dropdown-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div
+          data-dropdown-menu
+          class="invisible absolute left-0 top-full mt-1.5 w-64 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-2 opacity-0 shadow-xl shadow-black/5 transition-all duration-150"
+        >
+          {[
+            { label: 'Resources Overview', href: '/resources/' },
+            { label: 'Blog & Engineering Insights', href: '/blog/' },
+            { label: 'Product Brochures (PDF)', href: '/brochures/' },
+            { label: 'Events & Conferences', href: '/events/' },
+          ].map((item) => (
+            <a href={item.href} class="flex min-h-[2.5rem] items-center rounded-[var(--radius-md)] px-3.5 text-sm font-medium text-[var(--color-ink-secondary)] hover:bg-[var(--color-tint-gray)] hover:text-[var(--color-ink)] transition-colors">
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <a
+        href="/contact/"
+        class={`inline-flex min-h-[2.5rem] items-center rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-[var(--color-tint-gray)] ${
+          isActive('/contact') ? 'text-[var(--color-brand-primary)]' : 'text-[var(--color-ink)]'
+        }`}
+      >
+        Contact
+      </a>
+    </nav>
+
+    <!-- Desktop CTAs -->
+    <div class="hidden items-center gap-2 lg:flex">
+      <a href="/contact/#demo-form-card" class="btn-primary text-sm">
+        Schedule a Demo
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Open navigation menu"
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] p-2.5 text-[var(--color-ink)] hover:bg-[var(--color-tint-gray)] lg:hidden cursor-pointer"
+    >
+      <svg id="icon-menu-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+      <svg id="icon-menu-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-nav"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-[var(--color-border)] bg-white lg:hidden"
+  >
+    <div class="container-site space-y-1 py-4">
+      <a href="/products/" class="flex min-h-11 items-center rounded-[var(--radius-md)] px-3 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-tint-gray)]">Products</a>
+      <div class="ml-3 space-y-0.5 border-l-2 border-[var(--color-border)] pl-3">
+        {PRODUCT_LINES.map((line) => (
+          <a href={line.href} class="flex min-h-10 items-center justify-between rounded-[var(--radius-md)] px-3 text-sm text-[var(--color-ink-secondary)] hover:bg-[var(--color-tint-gray)]">
+            <span>{line.name}</span>
+            <span class="text-xs font-bold text-[var(--color-brand-primary)]">{line.badge}</span>
+          </a>
+        ))}
+      </div>
+      <a href="/about-vasista/" class="flex min-h-11 items-center rounded-[var(--radius-md)] px-3 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-tint-gray)]">About</a>
+      <a href="/resources/" class="flex min-h-11 items-center rounded-[var(--radius-md)] px-3 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-tint-gray)]">Resources</a>
+      <div class="ml-3 space-y-0.5 border-l-2 border-[var(--color-border)] pl-3">
+        <a href="/blog/" class="flex min-h-10 items-center rounded-[var(--radius-md)] px-3 text-sm text-[var(--color-ink-secondary)] hover:bg-[var(--color-tint-gray)]">Blog</a>
+        <a href="/brochures/" class="flex min-h-10 items-center rounded-[var(--radius-md)] px-3 text-sm text-[var(--color-ink-secondary)] hover:bg-[var(--color-tint-gray)]">Brochures</a>
+        <a href="/events/" class="flex min-h-10 items-center rounded-[var(--radius-md)] px-3 text-sm text-[var(--color-ink-secondary)] hover:bg-[var(--color-tint-gray)]">Events</a>
+      </div>
+      <a href="/contact/" class="flex min-h-11 items-center rounded-[var(--radius-md)] px-3 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-tint-gray)]">Contact</a>
+      <div class="pt-2">
+        <a href="/contact/#demo-form-card" class="btn-primary w-full">Schedule a Demo</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  function initHeaderNav() {
+    // Mobile toggle
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const openIcon = document.getElementById('icon-menu-open');
+    const closeIcon = document.getElementById('icon-menu-close');
+
+    if (toggle && mobileNav && toggle.dataset.bound !== 'true') {
+      toggle.dataset.bound = 'true';
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        const next = !expanded;
+        toggle.setAttribute('aria-expanded', String(next));
+        toggle.setAttribute('aria-label', next ? 'Close navigation menu' : 'Open navigation menu');
+        mobileNav.classList.toggle('hidden', !next);
+        openIcon?.classList.toggle('hidden', next);
+        closeIcon?.classList.toggle('hidden', !next);
+      });
+    }
+
+    // Dropdown menus
+    const dropdowns = document.querySelectorAll<HTMLElement>('[data-nav-dropdown]');
+    const closeAll = (except?: HTMLElement) => {
+      dropdowns.forEach((dd) => {
+        if (dd === except) return;
+        const btn = dd.querySelector<HTMLButtonElement>('[data-dropdown-btn]');
+        const menu = dd.querySelector<HTMLElement>('[data-dropdown-menu]');
+        const chev = dd.querySelector<HTMLElement>('[data-dropdown-chevron]');
+        btn?.setAttribute('aria-expanded', 'false');
+        menu?.classList.add('invisible', 'opacity-0');
+        chev?.classList.remove('rotate-180');
+      });
+    };
+
+    dropdowns.forEach((dd) => {
+      if (dd.dataset.bound === 'true') return;
+      dd.dataset.bound = 'true';
+      const btn = dd.querySelector<HTMLButtonElement>('[data-dropdown-btn]');
+      const menu = dd.querySelector<HTMLElement>('[data-dropdown-menu]');
+      const chev = dd.querySelector<HTMLElement>('[data-dropdown-chevron]');
+
+      const setOpen = (open: boolean) => {
+        if (open) closeAll(dd);
+        btn?.setAttribute('aria-expanded', String(open));
+        menu?.classList.toggle('invisible', !open);
+        menu?.classList.toggle('opacity-0', !open);
+        chev?.classList.toggle('rotate-180', open);
+      };
+
+      btn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(btn.getAttribute('aria-expanded') !== 'true');
+      });
+      dd.addEventListener('mouseenter', () => setOpen(true));
+      dd.addEventListener('mouseleave', () => setOpen(false));
+    });
+
+    document.addEventListener('click', () => closeAll());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  }
+
+  initHeaderNav();
+  document.addEventListener('astro:page-load', initHeaderNav);
+</script>

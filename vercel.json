@@ -1,0 +1,51 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/Animal-Health", "destination": "/animal-health/", "permanent": true },
+    { "source": "/Animal-Health/", "destination": "/animal-health/", "permanent": true },
+    { "source": "/Artificial-Insemination", "destination": "/artificial-insemination/", "permanent": true },
+    { "source": "/Artificial-Insemination/", "destination": "/artificial-insemination/", "permanent": true },
+    { "source": "/blog/category/blog/", "destination": "/blog/", "permanent": true },
+    { "source": "/author/vasista/", "destination": "/blog/", "permanent": true },
+    { "source": "/author/harika-pidikiti/", "destination": "/blog/", "permanent": true },
+    { "source": "/mega_menu/", "destination": "/products/", "permanent": true },
+    { "source": "/mega_menu/products/", "destination": "/products/", "permanent": true },
+    { "source": "/whmcs-bridge/", "destination": "/", "permanent": true },
+    { "source": "/elementskit-content/:path*", "destination": "/", "permanent": true },
+    {
+      "source": "/wp-content/uploads/2023/10/Vasista-10th-year-anniversary-booklet-final.pdf",
+      "destination": "/downloads/Vasista-10th-year-anniversary-booklet-final.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/Distributor-Management-System-DMS.pdf",
+      "destination": "/downloads/Distributor-Management-System-DMS.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/Inventory-Management-Module.pdf",
+      "destination": "/downloads/Inventory-Management-Module.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/Marketing-Sales.pdf",
+      "destination": "/downloads/Marketing-Sales.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/Womens-Day-Brochure-final.pdf",
+      "destination": "/downloads/Womens-Day-Brochure-final.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2024/06/A-Day-in-Local-Dairy-Farm.pdf",
+      "destination": "/downloads/A-Day-in-Local-Dairy-Farm.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2024/06/Story-of-Milk-Day-celebrations-.odt",
+      "destination": "/downloads/Story-of-Milk-Day-celebrations-.odt",
+      "permanent": true
+    }
+  ]
+}

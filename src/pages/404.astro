@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | Vasista Enterprise Solutions"
+  description="The requested page could not be found on Vasista Enterprise Solutions."
+  noindex={true}
+>
+  <section class="section-spacious bg-white">
+    <div class="container-site max-w-xl text-center">
+      <p class="text-sm font-bold uppercase tracking-wider text-brand">404 Error</p>
+      <h1 class="text-hero mt-2 text-ink">Page not found</h1>
+      <p class="mt-4 text-base leading-relaxed text-secondary">
+        The page you are looking for may have moved or no longer exists. Explore our dairy ERP product lines or contact our team directly.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/products/" class="btn-secondary">Explore Products</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import manifest from '../data/image-manifest.json';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  priority?: boolean;
+}
+
+const { src, alt, class: className = '', priority = false } = Astro.props;
+const meta = (manifest as Record<string, { width: number; height: number }>)[src];
+const width = meta?.width ?? 800;
+const height = meta?.height ?? 600;
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  class={className}
+/>

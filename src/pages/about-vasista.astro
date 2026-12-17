@@ -1,0 +1,792 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmartImage from '../components/SmartImage.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { ADDITIONAL_METRICS, KEY_METRICS } from '../data/site';
+
+const reasons = [
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>`,
+    title: 'Modular or end-to-end deployment',
+    body: 'Choose between complete end-to-end digital transformation of your dairy or modular rollout of individual supply chain modules.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>`,
+    title: '70+ dedicated dairy specialists',
+    body: 'Work with a dedicated team of experienced domain, engineering, and finance professionals focused on dairy operations.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>`,
+    title: 'Zero-disruption implementation',
+    body: 'Full accountability for your IT transformation while keeping ongoing 24×7 dairy operations running without interruption.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>`,
+    title: 'NASSCOM recognised & RBI audited',
+    body: 'Pioneering cloud dairy ERP and mobile payments platform with NASSCOM recognition and RBI-mandated security audit clearance.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>`,
+    title: 'Proven across all dairy enterprise types',
+    body: 'Proven market leadership across co-operative, public, and private dairy enterprises across Indian states and international markets.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>`,
+    title: 'IoT-enabled tamper-proof controls',
+    body: 'Built-in preventive maintenance, tamper-proof IoT controls, and audit trails to mitigate breakdowns and prevent revenue leakage.',
+  },
+];
+
+const pillars = [
+  {
+    color: '#FFF7ED',
+    border: '#FED7AA',
+    iconColor: '#C04A00',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>`,
+    title: 'Domain-Dedicated Teams',
+    body: 'Dedicated practice teams across procurement, plant operations, farmer services, finance, engineering, and sales distribution bring proven industry best practices.',
+  },
+  {
+    color: '#FFF7ED',
+    border: '#FED7AA',
+    iconColor: '#C04A00',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>`,
+    title: 'Easy for Every Stakeholder',
+    body: 'Share processes and data securely through intuitive mobile apps and unified dashboards built for farmers, truck drivers, plant managers, and executives alike.',
+  },
+  {
+    color: '#FFF7ED',
+    border: '#FED7AA',
+    iconColor: '#C04A00',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>`,
+    title: 'Technology-First Foundation',
+    body: 'From IoT analyzer capture to cloud analytics and AI demand forecasting, our platforms unify every dairy process on a single reliable architecture.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Vasista | Digital Transformation Partner for the Dairy Industry"
+  description="Learn about Vasista Enterprise Solutions—a 70+ member dairy SaaS company with over a decade of experience powering 1+ Crore litres of daily milk processing."
+>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════ -->
+  <section class="about-hero">
+    <div class="container-site">
+      <div class="about-hero-layout">
+        <div class="about-hero-text">
+          <span class="eyebrow-pill">About Vasista</span>
+          <h1 class="text-hero about-h1">
+            Bringing the digital dairy revolution<br/>
+            from <span class="gradient-word">farm to table</span>
+          </h1>
+          <p class="about-hero-desc">
+            We transform the dairy industry one step at a time — combining cloud ERP, mobile trade platforms, FinTech payments, and animal health informatics across every stage of the dairy supply chain.
+          </p>
+          <div class="about-hero-ctas">
+            <a href="#about-contact" class="btn-primary">
+              Schedule a Demo
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+            <a href="/products/" class="btn-secondary">Explore Our Products</a>
+          </div>
+        </div>
+
+        <div class="about-hero-visual">
+          <div class="about-hero-img-wrap">
+            <SmartImage
+              src="/images/about/vasista-thumbnail.webp"
+              alt="Vasista Enterprise Solutions dairy supply chain digital transformation overview"
+              priority={true}
+              class="about-hero-img"
+            />
+          </div>
+          <!-- Floating badge -->
+          <div class="about-float-badge">
+            <span class="about-float-num">2011</span>
+            <span class="about-float-label">Founded in Hyderabad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       METRICS GRID
+  ════════════════════════════════════════════════ -->
+  <section class="about-metrics-band" aria-labelledby="about-metrics-heading">
+    <div class="container-site">
+      <div class="about-metrics-header">
+        <div>
+          <p class="section-label">Proven at Enterprise Scale</p>
+          <h2 id="about-metrics-heading" class="text-section about-metrics-h2">
+            Numbers built on a decade of dairy work
+          </h2>
+        </div>
+      </div>
+      <dl class="about-metrics-grid">
+        {[...KEY_METRICS, ...ADDITIONAL_METRICS].map((m) => (
+          <div class="about-metric-cell">
+            <dd class="stat-counter about-metric-val">{m.value}</dd>
+            <dt>
+              <span class="about-metric-label">{m.label}</span>
+              {m.detail && <span class="about-metric-detail">{m.detail}</span>}
+            </dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MISSION & VISION
+  ════════════════════════════════════════════════ -->
+  <section class="about-mv-section">
+    <div class="container-site">
+      <div class="about-mv-grid">
+
+        <div class="about-mv-card about-mv-mission">
+          <div class="about-mv-icon" aria-hidden="true">
+            <svg width="22" height="22" fill="none" stroke="#C04A00" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <p class="section-label" style="color: #C04A00;">Our Mission</p>
+          <h2 class="text-headline about-mv-title">
+            Be the digital transformation partner for the dairy industry
+          </h2>
+          <div class="about-mv-body">
+            <p>
+              Vasista brings modern cloud architecture, deep analytics, and artificial intelligence into every link of the dairy supply chain — spanning milk production, village collection, plant processing, distribution, and instant payments.
+            </p>
+            <p>
+              We pair end-to-end operational analytics with integrated FinTech workflows so financial transactions and account statements move smoothly between dairies, farmers, distributors, and retailers across domestic and international markets.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-mv-card about-mv-vision">
+          <div class="about-mv-icon" aria-hidden="true">
+            <svg width="22" height="22" fill="none" stroke="#C04A00" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <p class="section-label" style="color: #C04A00;">Our Vision</p>
+          <h2 class="text-headline about-mv-title">
+            Empowering the dairy industry toward higher quality and transparency
+          </h2>
+          <div class="about-mv-body">
+            <p>
+              India is the world's largest milk-producing nation, and elevating milk quality from village collection to doorstep delivery unlocks immense value for farmers and consumers alike.
+            </p>
+            <p>
+              Our objective is to build a comprehensive Dairy Informatics platform — advancing automation, neo-banking payments, and animal health informatics alongside leading dairy institutions worldwide.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       COMPANY STORY + IMAGE
+  ════════════════════════════════════════════════ -->
+  <section class="about-story-section">
+    <div class="container-site">
+      <div class="about-story-layout">
+
+        <div class="about-story-text">
+          <p class="section-label">Company Overview</p>
+          <h2 class="text-section about-story-h2">
+            Over a decade of purpose-built dairy SaaS expertise
+          </h2>
+          <div class="about-story-body">
+            <p>
+              What started in 2011 as a small team of IT and finance professionals in Hyderabad has grown into a team of <strong>70+ multi-disciplinary specialists</strong> united by a single goal: modernising the dairy supply chain.
+            </p>
+            <p>
+              The dairy industry operates on razor-thin margins, twice-daily rural smallholder milk collection, and overnight cold-chain dispatch — realities generic IT systems rarely handle well. With over a decade of hands-on implementations across India and abroad, Vasista platforms help process <strong>more than 1 Crore (11M+) litres of milk every day</strong>.
+            </p>
+            <p>
+              Our specialised domain teams cover procurement, dairy plant engineering, farmer and veterinary services, finance, and sales distribution — working closely with your team to integrate seamlessly with legacy systems and scale reliably.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-story-visual">
+          <div class="about-story-img-wrap">
+            <SmartImage
+              src="/images/about/vision.webp"
+              alt="Vasista dairy technology ecosystem illustration"
+              class="about-story-img"
+            />
+          </div>
+          <!-- Awards badge -->
+          <div class="about-award-badge">
+            <svg width="18" height="18" fill="none" stroke="#C04A00" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            <div>
+              <span class="about-award-title">NASSCOM Recognised</span>
+              <span class="about-award-sub">RBI Security Audited</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       THREE CORE PILLARS
+  ════════════════════════════════════════════════ -->
+  <section class="about-pillars-section">
+    <div class="container-site">
+      <div class="about-pillars-header">
+        <p class="section-label">Why Vasista Works</p>
+        <h2 class="text-section about-pillars-h2">Built different — for dairy</h2>
+      </div>
+      <div class="about-pillars-grid">
+        {pillars.map((p) => (
+          <div class="about-pillar-card" style={`background: ${p.color}; border-color: ${p.border};`}>
+            <div class="about-pillar-icon" style={`background: ${p.color}; border-color: ${p.border};`} aria-hidden="true">
+              <svg width="22" height="22" fill="none" stroke={p.iconColor} stroke-width="1.75" viewBox="0 0 24 24">
+                <Fragment set:html={p.icon} />
+              </svg>
+            </div>
+            <h3 class="about-pillar-title">{p.title}</h3>
+            <p class="about-pillar-body">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       THE VASISTA ADVANTAGE (reasons list)
+  ════════════════════════════════════════════════ -->
+  <section class="about-advantage-section">
+    <div class="container-site">
+      <div class="about-advantage-layout">
+
+        <div class="about-advantage-text">
+          <p class="section-label">The Vasista Advantage</p>
+          <h2 class="text-section about-advantage-h2">
+            Why dairy enterprises<br/>partner with Vasista
+          </h2>
+          <p class="about-advantage-sub">
+            Twelve years of specialised dairy ERP experience means we know the edge cases, the integrations, and the operational constraints you face every day.
+          </p>
+          <div class="about-advantage-ctas">
+            <a href="#about-contact" class="btn-primary">
+              Book a Consultation
+            </a>
+            <a href="/products/" class="btn-secondary">View Products</a>
+          </div>
+        </div>
+
+        <div class="about-reasons-grid">
+          {reasons.map((r) => (
+            <div class="about-reason-card">
+              <div class="about-reason-icon" aria-hidden="true">
+                <svg width="18" height="18" fill="none" stroke="#C04A00" stroke-width="1.75" viewBox="0 0 24 24">
+                  <Fragment set:html={r.icon} />
+                </svg>
+              </div>
+              <div>
+                <h3 class="about-reason-title">{r.title}</h3>
+                <p class="about-reason-body">{r.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       AWARDS
+  ════════════════════════════════════════════════ -->
+  <section class="about-awards-section">
+    <div class="container-site">
+      <div class="about-awards-layout">
+        <div>
+          <p class="section-label">Recognition & Trust</p>
+          <h2 class="text-section about-awards-h2">Industry recognised. Regulator approved.</h2>
+          <p class="about-awards-sub">
+            From NASSCOM's accelerator ecosystem to RBI's mandated security audit framework, Vasista platforms meet the highest industry and regulatory standards.
+          </p>
+        </div>
+        <div class="about-awards-img-wrap">
+          <SmartImage
+            src="/images/about/awards.webp"
+            alt="Vasista NASSCOM recognition and security audit awards"
+            class="about-awards-img"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTACT FORM
+  ════════════════════════════════════════════════ -->
+  <section class="about-contact-section" id="about-contact">
+    <div class="container-site about-contact-inner">
+      <div class="about-contact-heading-block">
+        <p class="section-label">Get Started</p>
+        <h2 class="text-section about-contact-h2">Talk to our dairy technology team</h2>
+        <p class="about-contact-sub">
+          Schedule a walkthrough tailored to your procurement network, processing plant, or distribution channels.
+        </p>
+      </div>
+      <div class="about-contact-form-wrap">
+        <ContactForm idPrefix="about-demo" />
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+/* ── Hero ───────────────────────────────────────────────── */
+.about-hero {
+  background: #FFFFFF;
+  padding: 5rem 0 4.5rem;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.about-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .about-hero-layout { grid-template-columns: 1fr 1fr; gap: 5rem; }
+}
+.about-hero-text { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+.about-h1 { margin: 0.5rem 0 0; }
+.about-hero-desc {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink-secondary);
+  max-width: 36rem;
+  margin: 0;
+}
+.about-hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+
+.about-hero-visual { position: relative; }
+.about-hero-img-wrap {
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-screenshot);
+  height: 420px;
+}
+.about-hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-float-badge {
+  position: absolute;
+  bottom: -1rem;
+  left: -1rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1.25rem;
+  box-shadow: var(--shadow-card-hover);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.about-float-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-brand-primary);
+  line-height: 1;
+}
+.about-float-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  margin-top: 0.1875rem;
+}
+
+/* ── Metrics ────────────────────────────────────────────── */
+.about-metrics-band {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 4.5rem 0;
+}
+.about-metrics-header { margin-bottom: 2.5rem; }
+.about-metrics-h2 { margin: 0.5rem 0 0; max-width: 32rem; }
+.about-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 640px) { .about-metrics-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.about-metric-cell {
+  padding: 1.75rem 1.5rem;
+  background: #FFFFFF;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 180ms ease;
+}
+.about-metric-cell:hover { background: var(--color-tint-orange); }
+/* remove bottom border from last row */
+@media (min-width: 640px) {
+  .about-metric-cell:nth-child(n+5) { border-bottom: none; }
+  .about-metric-cell:last-child { border-right: none; }
+  .about-metric-cell:nth-child(4) { border-right: none; }
+}
+@media (max-width: 639px) {
+  .about-metric-cell:nth-child(even) { border-right: none; }
+  .about-metric-cell:last-child { border-bottom: none; }
+  .about-metric-cell:nth-last-child(2) { border-bottom: none; }
+}
+.about-metric-val {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-brand-primary);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.about-metric-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+.about-metric-detail {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+  margin-top: 0.1875rem;
+}
+
+/* ── Mission & Vision ───────────────────────────────────── */
+.about-mv-section {
+  background: #FFFFFF;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.about-mv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 768px) { .about-mv-grid { grid-template-columns: 1fr 1fr; } }
+
+.about-mv-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  box-shadow: var(--shadow-card);
+}
+.about-mv-mission { background: var(--color-tint-orange); border-color: var(--color-brand-border); }
+.about-mv-vision  { background: var(--color-tint-orange); border-color: var(--color-brand-border); }
+
+.about-mv-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.about-mv-title { margin: 0; }
+.about-mv-body { display: flex; flex-direction: column; gap: 0.75rem; }
+.about-mv-body p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+
+/* ── Company Story ──────────────────────────────────────── */
+.about-story-section {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 5rem 0;
+}
+.about-story-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .about-story-layout { grid-template-columns: 7fr 5fr; gap: 5rem; }
+}
+.about-story-text { display: flex; flex-direction: column; gap: 1.25rem; }
+.about-story-h2 { margin: 0.5rem 0 0; }
+.about-story-body { display: flex; flex-direction: column; gap: 1rem; }
+.about-story-body p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+.about-story-body strong { color: var(--color-ink); font-weight: 700; }
+
+.about-story-visual { position: relative; }
+.about-story-img-wrap {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+  height: 320px;
+}
+.about-story-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-award-badge {
+  position: absolute;
+  bottom: -0.75rem;
+  right: -0.75rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-brand-border);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  box-shadow: var(--shadow-card-hover);
+}
+.about-award-title {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+.about-award-sub {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+}
+
+/* ── Three Pillars ──────────────────────────────────────── */
+.about-pillars-section {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+  padding: 5rem 0;
+}
+.about-pillars-header { margin-bottom: 2.5rem; }
+.about-pillars-h2 { margin: 0.5rem 0 0; }
+.about-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 768px) { .about-pillars-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.about-pillar-card {
+  border: 1.5px solid;
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.about-pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+.about-pillar-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-pillar-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0;
+}
+.about-pillar-body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+
+/* ── Vasista Advantage ──────────────────────────────────── */
+.about-advantage-section {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 5rem 0;
+}
+.about-advantage-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+@media (min-width: 1024px) {
+  .about-advantage-layout { grid-template-columns: 5fr 7fr; gap: 5rem; }
+}
+.about-advantage-h2 { margin: 0.5rem 0 0; }
+.about-advantage-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  margin: 1rem 0 0;
+}
+.about-advantage-ctas {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.about-reasons-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) { .about-reasons-grid { grid-template-columns: 1fr 1fr; } }
+
+.about-reason-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.about-reason-card:hover {
+  border-color: var(--color-brand-border);
+  background: var(--color-brand-soft);
+}
+.about-reason-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.0625rem;
+}
+.about-reason-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0 0 0.3rem;
+}
+.about-reason-body {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+/* ── Awards ─────────────────────────────────────────────── */
+.about-awards-section {
+  background: var(--color-tint-orange);
+  border-top: 1px solid var(--color-brand-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 5rem 0;
+}
+.about-awards-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .about-awards-layout { grid-template-columns: 1fr 1fr; gap: 5rem; }
+}
+.about-awards-h2 { margin: 0.5rem 0 0; }
+.about-awards-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  margin: 1rem 0 0;
+}
+.about-awards-img-wrap {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-brand-border);
+  background: #FFFFFF;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  height: 320px;
+}
+.about-awards-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ── Contact form ───────────────────────────────────────── */
+.about-contact-section {
+  background: #FFFFFF;
+  padding: 5.5rem 0;
+}
+.about-contact-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .about-contact-inner { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; }
+}
+.about-contact-heading-block { display: flex; flex-direction: column; gap: 0.75rem; }
+.about-contact-h2 { margin: 0.25rem 0 0; }
+.about-contact-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+.about-contact-form-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 768px) {
+  .about-contact-form-wrap { padding: 2.5rem; }
+}
+</style>

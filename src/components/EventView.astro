@@ -1,0 +1,127 @@
+---
+import SmartImage from './SmartImage.astro';
+import type { EventItem } from '../data/events';
+
+interface Props {
+  event: EventItem;
+}
+
+const { event } = Astro.props;
+---
+
+<article class="section-spacious bg-white">
+  <div class="container-site max-w-4xl">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs font-medium text-muted">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-ink hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/events/" class="hover:text-ink hover:underline">Events</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-semibold text-ink" aria-current="page">{event.title}</li>
+      </ol>
+    </nav>
+
+    <p class="text-xs font-semibold uppercase tracking-wider text-brand">{event.dateDisplay}</p>
+    <h1 class="text-hero mt-2 text-ink">{event.title}</h1>
+
+    {event.statusNote && (
+      <p class="mt-4 rounded-[var(--radius-md)] border border-subtle bg-surface px-4 py-3 text-sm font-medium text-secondary">
+        {event.statusNote}
+      </p>
+    )}
+
+    <div class="mt-8 rounded-[var(--radius-lg)] border border-subtle bg-surface p-4 sm:p-6">
+      <SmartImage
+        src={event.bannerImage}
+        alt={event.bannerAlt}
+        priority={true}
+        class="mx-auto max-h-[28rem] w-auto rounded-[var(--radius-md)] object-contain"
+      />
+    </div>
+
+    <div class="mt-8 space-y-4 text-base leading-relaxed text-secondary">
+      {event.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+
+    {event.highlights && (
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {event.highlights.map((h) => (
+          <div class="card-clean p-6">
+            <h2 class="text-lg font-bold text-ink">{h.title}</h2>
+            <ul class="mt-3 space-y-2 text-sm text-secondary">
+              {h.points.map((pt) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[var(--radius-full)] bg-[var(--color-brand-accent)]" aria-hidden="true"></span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {event.speakers && (
+      <div class="mt-12">
+        <h2 class="text-section text-ink">Featured Speakers</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {event.speakers.map((sp) => (
+            <div class="card-clean flex items-center gap-4 p-5">
+              <SmartImage
+                src={sp.image}
+                alt={`${sp.name}, ${sp.role} at ${sp.org}`}
+                class="h-16 w-16 shrink-0 rounded-[var(--radius-full)] object-cover"
+              />
+              <div>
+                <h3 class="text-sm font-bold text-ink">{sp.name}</h3>
+                <p class="mt-0.5 text-xs font-medium text-brand">{sp.role}</p>
+                <p class="text-xs text-muted">{sp.org}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {event.gallery && (
+      <div class="mt-12">
+        <h2 class="text-section text-ink">Event Gallery</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {event.gallery.map((img) => (
+            <div class="rounded-[var(--radius-lg)] border border-subtle bg-surface p-3">
+              <SmartImage
+                src={img.src}
+                alt={img.alt}
+                class="mx-auto max-h-72 w-auto rounded-[var(--radius-md)] object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {event.downloads && (
+      <div class="mt-10 rounded-[var(--radius-lg)] border border-subtle bg-surface p-6">
+        <h2 class="text-headline text-ink">Event Documents</h2>
+        <ul class="mt-4 space-y-3">
+          {event.downloads.map((dl) => (
+            <li>
+              <a
+                href={dl.href}
+                download
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline"
+              >
+                <span>↓ {dl.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-subtle pt-8">
+      <a href="/events/" class="btn-secondary">← All Events</a>
+      <a href="/contact/#demo-form-card" class="btn-primary">Schedule a Demo</a>
+    </div>
+  </div>
+</article>

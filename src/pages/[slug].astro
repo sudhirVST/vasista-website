@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductHubView from '../components/ProductHubView.astro';
+import ProductModuleView from '../components/ProductModuleView.astro';
+import EventView from '../components/EventView.astro';
+import PolicyView from '../components/PolicyView.astro';
+import { PRODUCT_HUBS, PRODUCT_MODULES, type ProductHub, type ProductModule } from '../data/products';
+import { EVENTS, type EventItem } from '../data/events';
+import { POLICIES, type PolicyPage } from '../data/policies';
+
+type EntryProps =
+  | { kind: 'hub'; item: ProductHub }
+  | { kind: 'module'; item: ProductModule }
+  | { kind: 'event'; item: EventItem }
+  | { kind: 'policy'; item: PolicyPage };
+
+export function getStaticPaths() {
+  const hubPaths = PRODUCT_HUBS.map((item) => ({
+    params: { slug: item.slug },
+    props: { kind: 'hub', item } as EntryProps,
+  }));
+  const modPaths = PRODUCT_MODULES.map((item) => ({
+    params: { slug: item.slug },
+    props: { kind: 'module', item } as EntryProps,
+  }));
+  const eventPaths = EVENTS.map((item) => ({
+    params: { slug: item.slug },
+    props: { kind: 'event', item } as EntryProps,
+  }));
+  const policyPaths = POLICIES.map((item) => ({
+    params: { slug: item.slug },
+    props: { kind: 'policy', item } as EntryProps,
+  }));
+  return [...hubPaths, ...modPaths, ...eventPaths, ...policyPaths];
+}
+
+const entry = Astro.props as EntryProps;
+---
+
+<BaseLayout
+  title={entry.item.seoTitle}
+  description={entry.item.seoDescription}
+>
+  {entry.kind === 'hub' && <ProductHubView hub={entry.item} />}
+  {entry.kind === 'module' && <ProductModuleView module={entry.item} />}
+  {entry.kind === 'event' && <EventView event={entry.item} />}
+  {entry.kind === 'policy' && <PolicyView policy={entry.item} />}
+</BaseLayout>

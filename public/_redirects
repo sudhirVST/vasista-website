@@ -1,0 +1,24 @@
+# 301 Redirects to preserve search rankings, normalize legacy mixed-case/non-slash URLs, and retire leaked plugin routes
+/Animal-Health                  /animal-health/                 301
+/Animal-Health/                 /animal-health/                 301
+/Artificial-Insemination        /artificial-insemination/       301
+/Artificial-Insemination/       /artificial-insemination/       301
+/accounting                     /accounting/                    301
+/b2b-order-management           /b2b-order-management/          301
+/blog                           /blog/                          301
+/blog/category/blog/            /blog/                          301
+/author/vasista/                /blog/                          301
+/author/harika-pidikiti/        /blog/                          301
+/mega_menu/                     /products/                      301
+/mega_menu/products/            /products/                      301
+/whmcs-bridge/                  /                               301
+/elementskit-content/*          /                               301
+
+# Legacy WordPress PDF / document URLs preserved via 301 redirects
+/wp-content/uploads/2023/10/Vasista-10th-year-anniversary-booklet-final.pdf   /downloads/Vasista-10th-year-anniversary-booklet-final.pdf   301
+/wp-content/uploads/2024/03/Distributor-Management-System-DMS.pdf             /downloads/Distributor-Management-System-DMS.pdf             301
+/wp-content/uploads/2024/03/Inventory-Management-Module.pdf                   /downloads/Inventory-Management-Module.pdf                   301
+/wp-content/uploads/2024/03/Marketing-Sales.pdf                               /downloads/Marketing-Sales.pdf                               301
+/wp-content/uploads/2024/03/Womens-Day-Brochure-final.pdf                     /downloads/Womens-Day-Brochure-final.pdf                     301
+/wp-content/uploads/2024/06/A-Day-in-Local-Dairy-Farm.pdf                     /downloads/A-Day-in-Local-Dairy-Farm.pdf                     301
+/wp-content/uploads/2024/06/Story-of-Milk-Day-celebrations-.odt               /downloads/Story-of-Milk-Day-celebrations-.odt               301

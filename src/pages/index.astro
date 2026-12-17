@@ -1,0 +1,1328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmartImage from '../components/SmartImage.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { CLIENT_LOGOS, KEY_METRICS, SITE, TESTIMONIALS, FEATURES_BENTO, PROCESS_STEPS } from '../data/site';
+
+const productModuleLinks = [
+  { label: 'Milk Procurement', href: '/procurement-management/' },
+  { label: 'Plant Operations', href: '/dairy-plant-management/' },
+  { label: 'Sales & Distribution', href: '/sales-and-distribution-management/' },
+  { label: 'Farmer Management', href: '/farmer-management/' },
+  { label: 'Vehicle Tracking', href: '/vehicle-tracking/' },
+  { label: 'Field Force', href: '/field-force-automation/' },
+];
+---
+
+<BaseLayout
+  title="Vasista Enterprise Solutions | Cloud Dairy ERP & Mobile Trade Platform"
+  description={SITE.description}
+>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       1. HERO
+       Left: big headline + CTAs + social proof
+       Right: browser-frame screenshot elevated above fold
+  ════════════════════════════════════════════════════════════ -->
+  <section class="hero-section">
+    <div class="container-site">
+      <div class="hero-layout">
+
+        <!-- ── Left column ───────────────────────────────────── -->
+        <div class="hero-text">
+
+          <!-- Eyebrow -->
+          <div>
+            <span class="eyebrow-pill">
+              <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+                <circle cx="4" cy="4" r="4" fill="var(--color-brand-accent)"/>
+              </svg>
+              Agri Supply Chain ERP &amp; Mobile Trade Platform
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-hero hero-headline">
+            Run your dairy<br/>
+            <span class="gradient-word">supply chain</span><br/>
+            from one platform
+          </h1>
+
+          <!-- Sub-copy -->
+          <p class="hero-desc">
+            End-to-end visibility on procurement, plant operations and
+            distribution. Built specifically for dairy — not adapted from generic ERP.
+          </p>
+
+          <!-- CTAs -->
+          <div class="hero-ctas">
+            <a href="#home-contact" class="btn-primary hero-btn-primary">
+              Schedule a Demo
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+            <a href="/products/" class="btn-secondary">Explore Products</a>
+          </div>
+
+          <!-- Social proof row -->
+          <div class="hero-proof">
+            <div class="hero-proof-avatars" aria-hidden="true">
+              {['H', 'N', 'A', 'I'].map((initial, i) => (
+                <div class="proof-avatar" style={`background: hsl(${i * 50 + 20}, 75%, 55%); z-index: ${4-i};`}>{initial}</div>
+              ))}
+            </div>
+            <p class="hero-proof-text">
+              Trusted by <strong>Heritage, KMF Nandini, Aavin, ITC</strong> &amp; 150+ dairies
+            </p>
+          </div>
+
+          <!-- Module quick-links -->
+          <div class="hero-modules">
+            {productModuleLinks.map((m) => (
+              <a href={m.href} class="hero-module-chip">{m.label}</a>
+            ))}
+          </div>
+        </div>
+
+        <!-- ── Right column: browser frame + screenshot ──────── -->
+        <div class="hero-visual" aria-hidden="true">
+          <!-- Browser chrome bar -->
+          <div class="browser-chrome">
+            <div class="browser-dots">
+              <span style="background:#FF5F57;"></span>
+              <span style="background:#FEBC2E;"></span>
+              <span style="background:#28C840;"></span>
+            </div>
+            <div class="browser-url">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>app.vasista.in</span>
+            </div>
+          </div>
+          <!-- Screenshot -->
+          <div class="browser-screen">
+            <SmartImage
+              src="/images/products/daily-orders-hero.webp"
+              alt="Vasista cloud dairy ERP and Daily Orders mobile trade platform"
+              priority={true}
+              class="w-full h-auto block"
+            />
+          </div>
+          <!-- Floating metric badge -->
+          <div class="hero-badge hero-badge-1">
+            <span class="hero-badge-num">11M+</span>
+            <span class="hero-badge-label">Litres daily</span>
+          </div>
+          <div class="hero-badge hero-badge-2">
+            <span class="hero-badge-num">₹55+ Cr</span>
+            <span class="hero-badge-label">Transactions/day</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       2. LOGO MARQUEE
+  ════════════════════════════════════════════════════════════ -->
+  <section class="logo-strip" aria-label="Trusted by leading dairy companies">
+    <div class="container-site logo-strip-header">
+      <p class="section-label">Trusted by 150+ dairy companies across India &amp; abroad</p>
+    </div>
+    <div class="marquee-wrapper">
+      <div class="marquee-track" id="marquee-track">
+        {CLIENT_LOGOS.slice(0, 14).map((logo) => (
+          <div class="marquee-item">
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              loading="lazy"
+              class="marquee-logo"
+            />
+          </div>
+        ))}
+        {CLIENT_LOGOS.slice(0, 14).map((logo) => (
+          <div class="marquee-item" aria-hidden="true">
+            <img src={logo.src} alt="" loading="lazy" class="marquee-logo" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       3. METRICS — 4 bold stats, left-aligned inside bordered grid
+  ════════════════════════════════════════════════════════════ -->
+  <section class="metrics-section" aria-labelledby="metrics-heading">
+    <div class="container-site">
+      <div class="metrics-header">
+        <div>
+          <p class="section-label">Proven at Enterprise Scale</p>
+          <h2 id="metrics-heading" class="text-section" style="margin-top: 0.5rem; max-width: 26rem;">
+            Numbers that don't lie
+          </h2>
+        </div>
+        <a href="/about-vasista/" class="metrics-cta-link">
+          Read our story →
+        </a>
+      </div>
+
+      <dl class="metrics-grid">
+        {KEY_METRICS.map((metric, i) => (
+          <div class="metric-cell">
+            <dd class="stat-counter metric-value">{metric.value}</dd>
+            <dt>
+              <span class="metric-label">{metric.label}</span>
+              <span class="metric-detail">{metric.detail}</span>
+            </dt>
+            {i < KEY_METRICS.length - 1 && <div class="metric-divider" aria-hidden="true"/>}
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       4. BENTO FEATURE CARDS
+  ════════════════════════════════════════════════════════════ -->
+  <section class="section-spacious features-section" aria-labelledby="features-heading">
+    <div class="container-site">
+
+      <div class="features-header">
+        <div>
+          <p class="section-label">End-to-End Dairy Platform</p>
+          <h2 id="features-heading" class="text-section" style="margin-top: 0.5rem;">
+            Three platforms.<br/>One supply chain.
+          </h2>
+        </div>
+        <p class="features-sub">
+          Deploy modular or end-to-end. Every layer of your dairy business — from village procurement to final-mile delivery — is covered.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- ── Card 1: Procurement (large, warm peach) ───────── -->
+        <article class="bento-card bento-col-7 bento-dark-card">
+          <div class="bento-body">
+            <span class="bento-badge bento-badge-orange">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 9m0 8V9m0 0L9 7"/></svg>
+              Procurement
+            </span>
+            <h3 class="text-headline bento-title">{FEATURES_BENTO[0].title}</h3>
+            <p class="bento-desc">{FEATURES_BENTO[0].body}</p>
+            <a href={FEATURES_BENTO[0].href} class="bento-link bento-link-orange">
+              Explore Procurement
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+          </div>
+          <div class="bento-image-wrap">
+            <SmartImage
+              src={FEATURES_BENTO[0].image}
+              alt={FEATURES_BENTO[0].imageAlt}
+              class="bento-img"
+            />
+          </div>
+        </article>
+
+        <!-- ── Card 2: Milkosoft (small, orange) ─────────────── -->
+        <article class="bento-card bento-col-5 bento-dark-card">
+          <div class="bento-body">
+            <span class="bento-badge bento-badge-orange">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              Plant ERP
+            </span>
+            <h3 class="text-headline bento-title">{FEATURES_BENTO[1].title}</h3>
+            <p class="bento-desc">{FEATURES_BENTO[1].body}</p>
+            <a href={FEATURES_BENTO[1].href} class="bento-link bento-link-orange">
+              Explore Milkosoft
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+          </div>
+          <div class="bento-image-wrap">
+            <SmartImage
+              src={FEATURES_BENTO[1].image}
+              alt={FEATURES_BENTO[1].imageAlt}
+              class="bento-img"
+            />
+          </div>
+        </article>
+
+        <!-- ── Card 3: Daily Orders (full-width, orange) ─────── -->
+        <article class="bento-card bento-col-12 bento-dark-card bento-row-full">
+          <div class="bento-body bento-body-wide">
+            <span class="bento-badge bento-badge-orange">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+              Mobile Trade
+            </span>
+            <h3 class="text-headline bento-title">{FEATURES_BENTO[2].title}</h3>
+            <p class="bento-desc bento-desc-wide">{FEATURES_BENTO[2].body}</p>
+            <a href={FEATURES_BENTO[2].href} class="bento-link bento-link-orange">
+              Explore Daily Orders
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+            <!-- App store badges for mobile product -->
+            <div class="bento-app-badges">
+              <a href={SITE.appLinks.playStore} target="_blank" rel="noopener noreferrer" class="app-badge-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+                Google Play
+              </a>
+              <a href={SITE.appLinks.appStore} target="_blank" rel="noopener noreferrer" class="app-badge-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                App Store
+              </a>
+            </div>
+          </div>
+          <div class="bento-image-wrap bento-image-wide">
+            <SmartImage
+              src={FEATURES_BENTO[2].image}
+              alt={FEATURES_BENTO[2].imageAlt}
+              class="bento-img"
+            />
+          </div>
+        </article>
+
+      </div>
+
+      <!-- See all modules link -->
+      <div style="margin-top: 2rem; text-align: center;">
+        <a href="/products/" style="
+          font-size: 0.9375rem; font-weight: 600;
+          color: var(--color-brand-primary); text-decoration: none;
+          display: inline-flex; align-items: center; gap: 0.4rem;
+        ">
+          View all 24 product modules
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       5. HOW IT WORKS — numbered steps, connected by a line
+  ════════════════════════════════════════════════════════════ -->
+  <section class="section-compact how-section" aria-labelledby="how-heading">
+    <div class="container-site">
+      <div class="how-header">
+        <p class="section-label">How It Works</p>
+        <h2 id="how-heading" class="text-section" style="margin-top: 0.5rem; max-width: 32rem;">
+          From farm gate to customer doorstep
+        </h2>
+        <p style="margin-top: 0.75rem; font-size: 1rem; color: var(--color-ink-secondary); max-width: 36rem;">
+          Three platforms that connect seamlessly — so milk collected at dawn reaches customers by breakfast.
+        </p>
+      </div>
+
+      <div class="how-steps">
+        {PROCESS_STEPS.map((step, i) => (
+          <div class="how-step">
+            <!-- Step number circle -->
+            <div class="how-step-num">
+              <span>{String(i + 1)}</span>
+            </div>
+            <!-- Connector line (not on last) -->
+            {i < PROCESS_STEPS.length - 1 && (
+              <div class="how-connector" aria-hidden="true"/>
+            )}
+            <h3 class="how-step-title">{step.title}</h3>
+            <p class="how-step-desc">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       6. TESTIMONIALS — auto-scrolling marquee banner
+  ════════════════════════════════════════════════════════════ -->
+  <section class="testimonials-section" aria-labelledby="testimonials-heading">
+
+    <!-- Section header -->
+    <div class="container-site">
+      <div class="testimonials-header">
+        <p class="section-label">Customer Stories</p>
+        <h2 id="testimonials-heading" class="text-section" style="margin-top: 0.5rem;">
+          Loved by dairy teams across India
+        </h2>
+      </div>
+    </div>
+
+    <!-- Row 1: scrolls left (normal) -->
+    <div class="t-marquee-wrapper" aria-hidden="true">
+      <div class="t-marquee-track t-scroll-left">
+        {[...TESTIMONIALS, ...TESTIMONIALS].map((item, i) => (
+          <figure class="t-card">
+            <div class="t-stars">
+              {[1,2,3,4,5].map(() => (
+                <svg width="13" height="13" viewBox="0 0 20 20" fill="#F47521" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+              ))}
+            </div>
+            <blockquote class="t-quote-text">"{item.quote}"</blockquote>
+            <figcaption class="t-author-row">
+              <div class="t-avatar">{item.author.charAt(0)}</div>
+              <div>
+                <p class="t-name">{item.author}</p>
+                <p class="t-role">{item.role}</p>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <!-- Row 2: scrolls right (reverse) -->
+    <div class="t-marquee-wrapper" aria-hidden="true">
+      <div class="t-marquee-track t-scroll-right">
+        {[...TESTIMONIALS.slice().reverse(), ...TESTIMONIALS.slice().reverse()].map((item, i) => (
+          <figure class="t-card t-card-blue">
+            <div class="t-stars">
+              {[1,2,3,4,5].map(() => (
+                <svg width="13" height="13" viewBox="0 0 20 20" fill="#F47521" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+              ))}
+            </div>
+            <blockquote class="t-quote-text">"{item.quote}"</blockquote>
+            <figcaption class="t-author-row">
+              <div class="t-avatar t-avatar-blue">{item.author.charAt(0)}</div>
+              <div>
+                <p class="t-name">{item.author}</p>
+                <p class="t-role">{item.role}</p>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       7. CTA BANNER — orange gradient, large headline, two buttons
+  ════════════════════════════════════════════════════════════ -->
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <!-- Decorative orange arc -->
+    <div class="cta-arc" aria-hidden="true"></div>
+
+    <div class="container-site cta-inner">
+      <div class="cta-content">
+        <p class="section-label cta-label">Ready to transform your dairy?</p>
+        <h2 id="cta-heading" class="text-section cta-heading">
+          Join 150+ dairies already<br/>running on Vasista
+        </h2>
+        <p class="cta-sub">
+          Try free for 14 days. No credit card required.<br/>
+          Our dairy specialists guide you through every step.
+        </p>
+        <div class="cta-btns">
+          <a href="#home-contact" class="btn-primary cta-btn-primary">
+            Schedule a Demo
+          </a>
+          <a href="/products/" class="btn-secondary">
+            View All Products
+          </a>
+        </div>
+      </div>
+
+      <!-- Trust metrics strip -->
+      <div class="cta-stats">
+        {KEY_METRICS.map((m) => (
+          <div class="cta-stat">
+            <span class="cta-stat-num">{m.value}</span>
+            <span class="cta-stat-label">{m.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       8. CONTACT / DEMO FORM
+  ════════════════════════════════════════════════════════════ -->
+  <section class="section-spacious contact-section" id="home-contact" aria-labelledby="home-contact-heading">
+    <div class="container-site contact-layout">
+
+      <!-- Left info panel -->
+      <div class="contact-info">
+        <p class="section-label">Get Started</p>
+        <h2 id="home-contact-heading" class="text-section contact-heading">
+          Transform your dairy operations
+        </h2>
+        <p class="contact-sub">
+          Speak with our dairy technology specialists for a tailor-made walkthrough of the platform.
+        </p>
+
+        <!-- Contact card -->
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-field-label">Headquarters</div>
+            <p class="contact-field-value">{SITE.address}</p>
+          </div>
+          <div class="contact-row-inline">
+            <div>
+              <div class="contact-field-label">Phone</div>
+              <a href={SITE.phoneHref} class="contact-link">{SITE.phoneDisplay}</a>
+            </div>
+            <div>
+              <div class="contact-field-label">Email</div>
+              <a href={SITE.emailHref} class="contact-link">{SITE.email}</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust chips -->
+        <div class="contact-chips">
+          {['11M+ Litres Processed Daily', 'Rs. 55+ Cr Daily Transactions', '150+ Dairies Trust Vasista'].map((badge) => (
+            <span class="contact-chip">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {badge}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap">
+        <ContactForm idPrefix="home-demo" />
+      </div>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════════════ */
+.hero-section {
+  background: #FFFFFF;
+  padding-top: 4rem;
+  padding-bottom: 0;
+  overflow: hidden;
+  position: relative;
+}
+.hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 55%;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FFF9F5 100%);
+  pointer-events: none;
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  min-height: 520px;
+}
+@media (min-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: 48% 52%;
+    gap: 3rem;
+    align-items: center;
+  }
+}
+.hero-text {
+  padding-bottom: 2.5rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.hero-headline {
+  margin: 0;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.hero-desc {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink-secondary);
+  max-width: 28rem;
+  margin: 0;
+}
+.hero-ctas {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.hero-btn-primary {
+  font-size: 1rem;
+  padding: 0.9375rem 2rem;
+  min-height: 3.25rem;
+}
+.hero-proof {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+.hero-proof-avatars {
+  display: flex;
+}
+.proof-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-right: -0.5rem;
+}
+.hero-proof-text {
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.hero-proof-text strong {
+  color: var(--color-ink-secondary);
+  font-weight: 600;
+}
+.hero-modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+.hero-module-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.hero-module-chip:hover {
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+  background: var(--color-brand-soft);
+}
+
+/* Browser frame */
+.hero-visual {
+  position: relative;
+  display: none;
+  align-self: center;
+}
+@media (min-width: 1024px) {
+  .hero-visual { display: block; }
+}
+.browser-chrome {
+  background: #F3F4F6;
+  border: 1px solid var(--color-border);
+  border-bottom: none;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: 0.625rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.browser-dots {
+  display: flex;
+  gap: 0.375rem;
+}
+.browser-dots span {
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: 50%;
+  display: block;
+}
+.browser-url {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+  max-width: 16rem;
+  margin: 0 auto;
+}
+.browser-screen {
+  border: 1px solid var(--color-border);
+  border-top: none;
+  overflow: hidden;
+  box-shadow: var(--shadow-screenshot);
+  /* Fixed height so the image fills the frame predictably */
+  height: 420px;
+}
+.browser-screen :global(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Floating metric badges */
+.hero-badge {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-hover);
+  z-index: 10;
+}
+.hero-badge-1 {
+  top: 1.5rem;
+  right: -1rem;
+}
+.hero-badge-2 {
+  bottom: 2rem;
+  left: -1rem;
+}
+.hero-badge-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-brand-primary);
+  line-height: 1;
+}
+.hero-badge-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  margin-top: 0.1875rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LOGO STRIP
+══════════════════════════════════════════════════════════════ */
+.logo-strip {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 2rem 0;
+}
+.logo-strip-header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.marquee-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 8rem;
+}
+.marquee-logo {
+  max-height: 2rem;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.45;
+  transition: opacity 250ms ease, filter 250ms ease;
+}
+.marquee-logo:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   METRICS
+══════════════════════════════════════════════════════════════ */
+.metrics-section {
+  background: #FFFFFF;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.metrics-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.metrics-cta-link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 0.25rem;
+  border-bottom: 1.5px solid var(--color-brand-border);
+  transition: border-color 150ms ease;
+}
+.metrics-cta-link:hover {
+  border-bottom-color: var(--color-brand-primary);
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+@media (min-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.metric-cell {
+  padding: 2.25rem 2rem;
+  background: #FFFFFF;
+  border-right: 1px solid var(--color-border);
+  position: relative;
+  transition: background-color 200ms ease;
+}
+.metric-cell:last-child {
+  border-right: none;
+}
+.metric-cell:hover {
+  background: var(--color-tint-orange);
+}
+.metric-value {
+  font-size: clamp(2.25rem, 3.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: var(--color-brand-primary);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+.metric-label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+.metric-detail {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+.metric-divider { display: none; }
+
+/* ══════════════════════════════════════════════════════════════
+   FEATURES BENTO
+══════════════════════════════════════════════════════════════ */
+.features-section {
+  background: var(--color-surface);
+}
+.features-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 768px) {
+  .features-header {
+    grid-template-columns: 1fr 1fr;
+    align-items: flex-end;
+    gap: 3rem;
+  }
+}
+.features-sub {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+
+/* Bento card variants */
+.bento-dark-card  { background: var(--color-tint-orange); border-color: var(--color-brand-border); }
+.bento-blue-card  { background: var(--color-tint-blue);   border-color: #BFDBFE; }
+.bento-green-card { background: var(--color-tint-green);  border-color: #A7F3D0; }
+
+.bento-body {
+  padding: 2rem 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+.bento-body-wide {
+  padding: 2.5rem;
+  flex: 0 0 44%;
+  justify-content: center;
+  gap: 1rem;
+}
+.bento-title { margin: 0; }
+.bento-desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  margin: 0;
+  max-width: 26rem;
+}
+.bento-desc-wide { max-width: 32rem; font-size: 1rem; }
+
+.bento-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 150ms ease;
+}
+.bento-link:hover { gap: 0.625rem; }
+.bento-link-orange { color: var(--color-brand-primary); }
+.bento-link-blue   { color: #1D4ED8; }
+.bento-link-green  { color: #065F46; }
+
+/* Badges */
+.bento-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+.bento-badge-orange { background: #FFEDD5; border: 1px solid var(--color-brand-border); color: var(--color-brand-primary); }
+.bento-badge-blue   { background: #DBEAFE; border: 1px solid #93C5FD; color: #1D4ED8; }
+.bento-badge-green  { background: #D1FAE5; border: 1px solid #6EE7B7; color: #065F46; }
+
+/* Screenshot inside card */
+.bento-image-wrap {
+  margin-top: auto;
+  padding: 1.5rem 1.5rem 0;
+  overflow: hidden;
+  /* Fixed height so all bento cards show a consistent image strip */
+  height: 220px;
+  flex-shrink: 0;
+}
+.bento-image-wide {
+  flex: 1;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 0;
+  min-height: 260px;
+}
+.bento-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-bottom: none;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.08);
+}
+
+/* Full-width card row layout */
+.bento-row-full { flex-direction: row !important; min-height: 340px; align-items: stretch; }
+@media (max-width: 767px) {
+  .bento-row-full { flex-direction: column !important; }
+  .bento-body-wide { flex: unset !important; padding: 2rem 2rem 0; }
+  .bento-image-wide { flex: unset !important; }
+}
+
+/* App store badge links */
+.bento-app-badges {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.app-badge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.875rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-brand-border);
+  background: var(--color-brand-soft-mid);
+  color: var(--color-brand-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.app-badge-link:hover { background: var(--color-brand-border); }
+
+/* ══════════════════════════════════════════════════════════════
+   HOW IT WORKS
+══════════════════════════════════════════════════════════════ */
+.how-section {
+  background: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+}
+.how-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 3rem;
+}
+.how-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .how-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+}
+.how-step {
+  position: relative;
+  padding: 2rem 2rem 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+@media (min-width: 768px) {
+  .how-step {
+    padding: 2.5rem 3rem 2.5rem 0;
+  }
+  .how-step:not(:first-child) {
+    padding-left: 3rem;
+    border-left: 1px solid var(--color-border);
+  }
+}
+.how-step-num {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(192,74,0,0.25);
+}
+.how-step-num span {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.how-connector { display: none; }
+.how-step-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.how-step-desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TESTIMONIALS — marquee banner
+══════════════════════════════════════════════════════════════ */
+.testimonials-section {
+  background: var(--color-surface);
+  padding: 5rem 0 4rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+.testimonials-header { margin-bottom: 3rem; }
+
+/* Marquee wrapper with fade masks on sides */
+.t-marquee-wrapper {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  margin-bottom: 1.25rem;
+}
+.t-marquee-wrapper:last-child { margin-bottom: 0; }
+
+/* Track — displayed as a flex row */
+.t-marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+}
+.t-scroll-left  { animation: t-left  40s linear infinite; }
+.t-scroll-right { animation: t-right 40s linear infinite; }
+
+@keyframes t-left  { 0% { transform: translateX(0); }   100% { transform: translateX(-50%); } }
+@keyframes t-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+/* Pause on hover */
+.t-marquee-wrapper:hover .t-marquee-track { animation-play-state: paused; }
+
+/* Individual card */
+.t-card {
+  flex-shrink: 0;
+  width: 22rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-card);
+}
+.t-card-blue {
+  background: var(--color-tint-orange);
+  border-color: var(--color-brand-border);
+}
+
+.t-stars { display: flex; gap: 0.2rem; }
+
+.t-quote-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  margin: 0;
+  flex: 1;
+  /* Clamp to 4 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.t-author-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.875rem;
+  margin: 0;
+}
+.t-card-blue .t-author-row { border-top-color: var(--color-brand-border); }
+
+.t-avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-soft);
+  border: 2px solid var(--color-brand-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-brand-primary);
+  flex-shrink: 0;
+}
+.t-avatar-blue {
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand-border);
+  color: var(--color-brand-primary);
+}
+.t-name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0;
+  line-height: 1.3;
+}
+.t-role {
+  font-size: 0.7rem;
+  color: var(--color-ink-muted);
+  margin: 0.125rem 0 0;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .t-scroll-left, .t-scroll-right { animation: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CTA SECTION
+══════════════════════════════════════════════════════════════ */
+.cta-section {
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 60%, #FED7AA 100%);
+  border-top: 1px solid var(--color-brand-border);
+  padding: 5.5rem 0 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta-arc {
+  position: absolute;
+  top: -60%;
+  right: -15%;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(244,117,33,0.08);
+  pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 1; }
+.cta-content {
+  text-align: center;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.cta-label { margin-bottom: 0.75rem; }
+.cta-heading {
+  max-width: 40rem;
+  margin: 0 auto 1rem;
+}
+.cta-sub {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  margin: 0 auto 2.25rem;
+  max-width: 34rem;
+}
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cta-btn-primary {
+  font-size: 1rem;
+  padding: 1rem 2.25rem;
+  min-height: 3.25rem;
+}
+/* Metrics strip below CTAs */
+.cta-stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--color-brand-border);
+  padding-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.cta-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2.5rem;
+  border-right: 1px solid var(--color-brand-border);
+  gap: 0.25rem;
+}
+.cta-stat:last-child { border-right: none; }
+@media (max-width: 639px) {
+  .cta-stat { border-right: none; padding: 0.75rem 1.5rem; }
+}
+.cta-stat-num {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-brand-primary);
+  line-height: 1;
+}
+.cta-stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-align: center;
+  max-width: 10rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════════════════════════ */
+.contact-section { background: #FFFFFF; }
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+}
+@media (min-width: 1024px) {
+  .contact-layout { grid-template-columns: 5fr 7fr; }
+}
+.contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-heading { max-width: 24rem; margin: 0.375rem 0 0; }
+.contact-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+.contact-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  box-shadow: var(--shadow-card);
+}
+.contact-row { display: flex; flex-direction: column; gap: 0.3rem; }
+.contact-row-inline { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+.contact-field-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.contact-field-value {
+  font-size: 0.9375rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+.contact-link {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.contact-link:hover { color: var(--color-brand-primary-hover); }
+.contact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+}
+.contact-form-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 768px) {
+  .contact-form-wrap { padding: 2.5rem; }
+}
+
+/* Pause marquee on reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #marquee-track { animation: none !important; }
+}
+</style>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmartImage from '../components/SmartImage.astro';
+import { EVENTS, EXTRA_EVENT_HIGHLIGHT } from '../data/events';
+---
+
+<BaseLayout
+  title="Events, Conferences & Community Initiatives | Vasista"
+  description="Highlights from Vasista’s participation at the IDA Golden Jubilee Dairy Conference, World Food India, IFCCI, World Milk Day, and industry webinars."
+>
+  <section class="section-compact border-b border-subtle bg-surface">
+    <div class="container-site max-w-3xl ml-0">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-muted">
+        <ol class="flex items-center gap-1.5">
+          <li><a href="/" class="hover:text-ink hover:underline">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/resources/" class="hover:text-ink hover:underline">Resources</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="font-semibold text-ink" aria-current="page">Events</li>
+        </ol>
+      </nav>
+      <h1 class="text-hero text-ink">Events &amp; Industry Milestones</h1>
+      <p class="mt-4 text-lg leading-relaxed text-secondary">
+        Conferences, industry memberships, leadership webinars, and community initiatives across the dairy ecosystem.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-spacious bg-white">
+    <div class="container-site">
+      <!-- Featured card for World Food India 2024 (previously miswired to /member-of-ifcci/ on live site) -->
+      <div class="card-clean mb-10 grid grid-cols-1 items-center gap-8 overflow-hidden p-6 sm:p-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <SmartImage
+            src={EXTRA_EVENT_HIGHLIGHT.bannerImage}
+            alt={EXTRA_EVENT_HIGHLIGHT.bannerAlt}
+            class="mx-auto max-h-64 w-auto rounded-[var(--radius-md)] object-contain"
+          />
+        </div>
+        <div class="lg:col-span-8">
+          <span class="rounded-[var(--radius-full)] bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+            {EXTRA_EVENT_HIGHLIGHT.dateDisplay}
+          </span>
+          <h2 class="text-headline mt-3 text-ink">{EXTRA_EVENT_HIGHLIGHT.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-secondary">{EXTRA_EVENT_HIGHLIGHT.summary}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {EVENTS.map((ev) => (
+          <article class="card-clean flex flex-col overflow-hidden">
+            <a href={`/${ev.slug}/`} class="block border-b border-subtle bg-surface p-4" tabindex="-1" aria-hidden="true">
+              <div class="aspect-square flex items-center justify-center overflow-hidden">
+                <SmartImage
+                  src={ev.bannerImage}
+                  alt={ev.bannerAlt}
+                  class="max-h-full w-auto rounded-[var(--radius-sm)] object-contain"
+                />
+              </div>
+            </a>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-semibold text-brand">{ev.dateDisplay}</p>
+                <h2 class="mt-2 text-lg font-bold text-ink">
+                  <a href={`/${ev.slug}/`} class="hover:text-brand">{ev.title}</a>
+                </h2>
+                <p class="mt-2 text-sm leading-relaxed text-secondary">{ev.summary}</p>
+              </div>
+              <div class="mt-5">
+                <a href={`/${ev.slug}/`} class="inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+                  Read event recap →
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

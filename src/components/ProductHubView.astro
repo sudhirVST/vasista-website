@@ -1,0 +1,143 @@
+---
+import SmartImage from './SmartImage.astro';
+import ContactForm from './ContactForm.astro';
+import type { ProductHub } from '../data/products';
+import { getModulesByLine } from '../data/products';
+
+interface Props {
+  hub: ProductHub;
+}
+
+const { hub } = Astro.props;
+const modules = getModulesByLine(hub.lineId);
+---
+
+<section class="section-spacious border-b border-subtle bg-white">
+  <div class="container-site grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-muted">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-ink hover:underline">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/products/" class="hover:text-ink hover:underline">Products</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="font-semibold text-ink" aria-current="page">{hub.navName}</li>
+        </ol>
+      </nav>
+
+      <span class="rounded-[var(--radius-full)] bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+        {hub.badge}
+      </span>
+      <h1 class="text-hero mt-4 text-ink">{hub.title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-secondary">{hub.subtitle}</p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#product-demo" class="btn-primary">Schedule a Demo</a>
+        <a href="#modules" class="btn-secondary">Explore Modules</a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="rounded-[var(--radius-lg)] border border-subtle bg-surface p-5 sm:p-7">
+        <SmartImage
+          src={hub.heroImage}
+          alt={hub.heroImageAlt}
+          priority={true}
+          class="mx-auto max-h-96 w-auto object-contain"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-compact border-b border-subtle bg-surface">
+  <div class="container-site grid grid-cols-1 gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <h2 class="text-section text-ink">{hub.introHeading}</h2>
+      <p class="mt-4 text-base leading-relaxed text-secondary">{hub.introBody}</p>
+    </div>
+    <div class="lg:col-span-7">
+      <ul class="space-y-4">
+        {hub.benefits.map((b) => (
+          <li class="card-clean flex items-start gap-3.5 p-5 text-sm leading-relaxed text-secondary">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-[var(--radius-full)] bg-[var(--color-brand-accent)]" aria-hidden="true"></span>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section-spacious border-b border-subtle bg-white" id="modules">
+  <div class="container-site">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-brand">Capabilities</p>
+      <h2 class="text-section mt-2 text-ink">Modules included in {hub.navName}</h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {modules.map((mod) => (
+        <article class="card-clean flex flex-col overflow-hidden">
+          <div class="border-b border-subtle bg-surface p-4">
+            <div class="aspect-[16/10] flex items-center justify-center overflow-hidden">
+              <SmartImage
+                src={mod.image}
+                alt={mod.imageAlt}
+                class="max-h-full w-auto object-contain"
+              />
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <h3 class="text-lg font-bold text-ink">
+                <a href={`/${mod.slug}/`} class="hover:text-brand">{mod.title}</a>
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-secondary">{mod.subtitle}</p>
+            </div>
+            <div class="mt-5">
+              <a href={`/${mod.slug}/`} class="inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+                Read module details →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section-compact border-b border-subtle bg-surface">
+  <div class="container-site">
+    <div class="card-clean p-6 sm:p-10">
+      <p class="text-xs font-semibold uppercase tracking-wider text-brand">Verified Case Study</p>
+      <h2 class="text-section mt-2 text-ink">{hub.caseStudy.client}</h2>
+      <p class="mt-2 text-base font-semibold text-secondary">{hub.caseStudy.headline}</p>
+      <div class="mt-4 space-y-3 text-sm leading-relaxed text-secondary">
+        {hub.caseStudy.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      {hub.caseStudy.metrics && (
+        <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {hub.caseStudy.metrics.map((m) => (
+            <div class="flex flex-col-reverse justify-end rounded-[var(--radius-md)] border border-subtle bg-surface p-4">
+              <dt class="mt-1 text-xs font-semibold text-ink">{m.label}</dt>
+              <dd class="text-2xl font-bold text-brand">{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </div>
+</section>
+
+<section class="section-spacious bg-white" id="product-demo">
+  <div class="container-site max-w-3xl">
+    <h2 class="text-section text-ink">The future of your dairy is just a call away</h2>
+    <p class="mt-3 text-base text-secondary">
+      Request a personalized walkthrough of {hub.navName} for your dairy operations.
+    </p>
+    <div class="mt-8">
+      <ContactForm idPrefix={`hub-${hub.lineId}`} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,560 @@
+{
+  "/images/about/awards.webp": {
+    "width": 649,
+    "height": 626,
+    "bytes": 36270,
+    "originalBytes": 261556
+  },
+  "/images/about/vasista-thumbnail.webp": {
+    "width": 1040,
+    "height": 581,
+    "bytes": 31164,
+    "originalBytes": 528652
+  },
+  "/images/about/vision.webp": {
+    "width": 710,
+    "height": 710,
+    "bytes": 27580,
+    "originalBytes": 105374
+  },
+  "/images/blog/daily-orders.webp": {
+    "width": 592,
+    "height": 262,
+    "bytes": 12040,
+    "originalBytes": 37782
+  },
+  "/images/blog/krishna-varma.webp": {
+    "width": 64,
+    "height": 64,
+    "bytes": 842,
+    "originalBytes": 1116
+  },
+  "/images/blog/scaling.webp": {
+    "width": 800,
+    "height": 399,
+    "bytes": 21632,
+    "originalBytes": 136496
+  },
+  "/images/blog/supply-chain.webp": {
+    "width": 300,
+    "height": 300,
+    "bytes": 21298,
+    "originalBytes": 30756
+  },
+  "/images/brand/saas-badge.webp": {
+    "width": 300,
+    "height": 48,
+    "bytes": 4792,
+    "originalBytes": 13406
+  },
+  "/images/clients/client-01-heritage.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 3148,
+    "originalBytes": 7269
+  },
+  "/images/clients/client-02.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 4090,
+    "originalBytes": 13933
+  },
+  "/images/clients/client-03-aavin.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 4936,
+    "originalBytes": 12003
+  },
+  "/images/clients/client-04-nandini.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 3266,
+    "originalBytes": 17165
+  },
+  "/images/clients/client-05-itc.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 2348,
+    "originalBytes": 4469
+  },
+  "/images/clients/client-06.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 2816,
+    "originalBytes": 47817
+  },
+  "/images/clients/client-07.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 2196,
+    "originalBytes": 44644
+  },
+  "/images/clients/client-08.webp": {
+    "width": 150,
+    "height": 81,
+    "bytes": 2962,
+    "originalBytes": 48269
+  },
+  "/images/clients/client-09-nutrivet.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 3212,
+    "originalBytes": 7368
+  },
+  "/images/clients/client-10.webp": {
+    "width": 150,
+    "height": 81,
+    "bytes": 1914,
+    "originalBytes": 43882
+  },
+  "/images/clients/client-11.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 3040,
+    "originalBytes": 47084
+  },
+  "/images/clients/client-12.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 2400,
+    "originalBytes": 13260
+  },
+  "/images/clients/client-13.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 2834,
+    "originalBytes": 13406
+  },
+  "/images/clients/client-14.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 1730,
+    "originalBytes": 9749
+  },
+  "/images/clients/client-15-cavinkare.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 3744,
+    "originalBytes": 6660
+  },
+  "/images/clients/client-16-nds.webp": {
+    "width": 150,
+    "height": 65,
+    "bytes": 3242,
+    "originalBytes": 17482
+  },
+  "/images/clients/client-17.webp": {
+    "width": 151,
+    "height": 80,
+    "bytes": 2764,
+    "originalBytes": 38022
+  },
+  "/images/clients/client-18.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 1860,
+    "originalBytes": 38998
+  },
+  "/images/clients/client-19.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 2006,
+    "originalBytes": 5514
+  },
+  "/images/clients/client-20.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 1604,
+    "originalBytes": 4781
+  },
+  "/images/clients/client-21.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 2476,
+    "originalBytes": 7223
+  },
+  "/images/clients/client-22.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 3036,
+    "originalBytes": 8628
+  },
+  "/images/clients/client-23.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 2262,
+    "originalBytes": 6346
+  },
+  "/images/clients/client-24.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 1894,
+    "originalBytes": 7202
+  },
+  "/images/clients/client-25-mv.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 1666,
+    "originalBytes": 5929
+  },
+  "/images/clients/client-26.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 3862,
+    "originalBytes": 12375
+  },
+  "/images/clients/client-27.webp": {
+    "width": 151,
+    "height": 81,
+    "bytes": 3192,
+    "originalBytes": 13488
+  },
+  "/images/clients/client-28-sudha.webp": {
+    "width": 150,
+    "height": 80,
+    "bytes": 4612,
+    "originalBytes": 11898
+  },
+  "/images/events/anniversary-10th.webp": {
+    "width": 800,
+    "height": 815,
+    "bytes": 134130,
+    "originalBytes": 959784
+  },
+  "/images/events/deet-2024.webp": {
+    "width": 800,
+    "height": 814,
+    "bytes": 45830,
+    "originalBytes": 4764762
+  },
+  "/images/events/ida-2024.webp": {
+    "width": 800,
+    "height": 800,
+    "bytes": 46872,
+    "originalBytes": 4382063
+  },
+  "/images/events/ida-photo-1.webp": {
+    "width": 800,
+    "height": 533,
+    "bytes": 48342,
+    "originalBytes": 157251
+  },
+  "/images/events/ida-photo-2.webp": {
+    "width": 800,
+    "height": 533,
+    "bytes": 40486,
+    "originalBytes": 128956
+  },
+  "/images/events/ida-photo-3.webp": {
+    "width": 800,
+    "height": 533,
+    "bytes": 50102,
+    "originalBytes": 161084
+  },
+  "/images/events/ifcci-2024.webp": {
+    "width": 800,
+    "height": 843,
+    "bytes": 25256,
+    "originalBytes": 341455
+  },
+  "/images/events/md24-1.webp": {
+    "width": 800,
+    "height": 602,
+    "bytes": 68818,
+    "originalBytes": 255455
+  },
+  "/images/events/md24-2.webp": {
+    "width": 800,
+    "height": 602,
+    "bytes": 75364,
+    "originalBytes": 264755
+  },
+  "/images/events/md24-3.webp": {
+    "width": 800,
+    "height": 602,
+    "bytes": 82428,
+    "originalBytes": 284152
+  },
+  "/images/events/md24-4.webp": {
+    "width": 800,
+    "height": 602,
+    "bytes": 94276,
+    "originalBytes": 329066
+  },
+  "/images/events/speaker-aditi.webp": {
+    "width": 530,
+    "height": 539,
+    "bytes": 23914,
+    "originalBytes": 216948
+  },
+  "/images/events/speaker-anjali.webp": {
+    "width": 128,
+    "height": 130,
+    "bytes": 2874,
+    "originalBytes": 24362
+  },
+  "/images/events/speaker-annie.webp": {
+    "width": 530,
+    "height": 539,
+    "bytes": 17344,
+    "originalBytes": 152103
+  },
+  "/images/events/speaker-anubhuti.webp": {
+    "width": 530,
+    "height": 539,
+    "bytes": 14172,
+    "originalBytes": 162001
+  },
+  "/images/events/speaker-diksha.webp": {
+    "width": 128,
+    "height": 130,
+    "bytes": 2494,
+    "originalBytes": 24588
+  },
+  "/images/events/speaker-padmavathi.webp": {
+    "width": 129,
+    "height": 131,
+    "bytes": 2560,
+    "originalBytes": 24570
+  },
+  "/images/events/wd24-1.webp": {
+    "width": 800,
+    "height": 600,
+    "bytes": 70180,
+    "originalBytes": 256736
+  },
+  "/images/events/wd24-2.webp": {
+    "width": 800,
+    "height": 600,
+    "bytes": 77360,
+    "originalBytes": 253770
+  },
+  "/images/events/wd24-3.webp": {
+    "width": 800,
+    "height": 1067,
+    "bytes": 75634,
+    "originalBytes": 127687
+  },
+  "/images/events/wd24-4.webp": {
+    "width": 800,
+    "height": 1067,
+    "bytes": 79114,
+    "originalBytes": 196332
+  },
+  "/images/events/wfi-2024.webp": {
+    "width": 800,
+    "height": 800,
+    "bytes": 26678,
+    "originalBytes": 481255
+  },
+  "/images/events/womens-day-2023.webp": {
+    "width": 800,
+    "height": 800,
+    "bytes": 18590,
+    "originalBytes": 296547
+  },
+  "/images/events/womens-day-2024.webp": {
+    "width": 800,
+    "height": 800,
+    "bytes": 28934,
+    "originalBytes": 102948
+  },
+  "/images/events/world-env-day-2023.webp": {
+    "width": 800,
+    "height": 800,
+    "bytes": 30898,
+    "originalBytes": 142805
+  },
+  "/images/events/world-milk-day-2023-full.webp": {
+    "width": 800,
+    "height": 800,
+    "bytes": 56108,
+    "originalBytes": 4735176
+  },
+  "/images/events/world-milk-day-2023.webp": {
+    "width": 800,
+    "height": 800,
+    "bytes": 56044,
+    "originalBytes": 690139
+  },
+  "/images/events/world-milk-day-2024.webp": {
+    "width": 800,
+    "height": 843,
+    "bytes": 63460,
+    "originalBytes": 3540353
+  },
+  "/images/products/accounting.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 30274,
+    "originalBytes": 99386
+  },
+  "/images/products/animal-health.webp": {
+    "width": 591,
+    "height": 631,
+    "bytes": 10916,
+    "originalBytes": 72726
+  },
+  "/images/products/animal-identification.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 27024,
+    "originalBytes": 85691
+  },
+  "/images/products/artificial-insemination.webp": {
+    "width": 591,
+    "height": 631,
+    "bytes": 10672,
+    "originalBytes": 72432
+  },
+  "/images/products/asset-management.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 29118,
+    "originalBytes": 102216
+  },
+  "/images/products/b2b-order-management.webp": {
+    "width": 959,
+    "height": 1024,
+    "bytes": 70262,
+    "originalBytes": 390638
+  },
+  "/images/products/bmcu-management.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 26946,
+    "originalBytes": 81518
+  },
+  "/images/products/crates-management.webp": {
+    "width": 1040,
+    "height": 1111,
+    "bytes": 29720,
+    "originalBytes": 186149
+  },
+  "/images/products/d2c-order-management.webp": {
+    "width": 1040,
+    "height": 1111,
+    "bytes": 32642,
+    "originalBytes": 88682
+  },
+  "/images/products/daily-orders-hero.webp": {
+    "width": 1024,
+    "height": 859,
+    "bytes": 51230,
+    "originalBytes": 391314
+  },
+  "/images/products/daily-orders-main.webp": {
+    "width": 1024,
+    "height": 859,
+    "bytes": 60786,
+    "originalBytes": 428389
+  },
+  "/images/products/daily-pi.webp": {
+    "width": 591,
+    "height": 631,
+    "bytes": 15928,
+    "originalBytes": 129009
+  },
+  "/images/products/distributor-management-system.webp": {
+    "width": 1040,
+    "height": 1111,
+    "bytes": 37926,
+    "originalBytes": 96660
+  },
+  "/images/products/farmer-management.webp": {
+    "width": 591,
+    "height": 631,
+    "bytes": 16418,
+    "originalBytes": 122654
+  },
+  "/images/products/field-force-automation.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 40162,
+    "originalBytes": 165642
+  },
+  "/images/products/fixed-asset-management.webp": {
+    "width": 591,
+    "height": 631,
+    "bytes": 33980,
+    "originalBytes": 173599
+  },
+  "/images/products/hr.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 25008,
+    "originalBytes": 93550
+  },
+  "/images/products/milk-billing.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 28676,
+    "originalBytes": 82894
+  },
+  "/images/products/milkosoft-analytics.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 35116,
+    "originalBytes": 117077
+  },
+  "/images/products/milkosoft-main.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 29030,
+    "originalBytes": 199651
+  },
+  "/images/products/order-management-and-logistics.webp": {
+    "width": 1040,
+    "height": 1111,
+    "bytes": 44860,
+    "originalBytes": 135929
+  },
+  "/images/products/procurement-main.webp": {
+    "width": 1024,
+    "height": 859,
+    "bytes": 70534,
+    "originalBytes": 543005
+  },
+  "/images/products/production-module.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 19564,
+    "originalBytes": 189870
+  },
+  "/images/products/ration-balancing.webp": {
+    "width": 591,
+    "height": 631,
+    "bytes": 21996,
+    "originalBytes": 172002
+  },
+  "/images/products/sales-heat-maps.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 32634,
+    "originalBytes": 138062
+  },
+  "/images/products/stores-and-purchases.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 37436,
+    "originalBytes": 106138
+  },
+  "/images/products/tanker-receipts.webp": {
+    "width": 1040,
+    "height": 609,
+    "bytes": 40734,
+    "originalBytes": 109736
+  },
+  "/images/products/van-sales.webp": {
+    "width": 1040,
+    "height": 1111,
+    "bytes": 38936,
+    "originalBytes": 105729
+  },
+  "/images/products/vehicle-tracking.webp": {
+    "width": 591,
+    "height": 631,
+    "bytes": 17396,
+    "originalBytes": 123016
+  }
+}

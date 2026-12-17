@@ -1,0 +1,436 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmartImage from '../components/SmartImage.astro';
+import { PRODUCT_HUBS, getModulesByLine } from '../data/products';
+
+const orangeScheme = {
+  band: '#FFF7ED',
+  border: '#FED7AA',
+  badgeBg: '#FFEDD5',
+  badgeBorder: '#FED7AA',
+  badgeText: '#C04A00',
+  linkColor: '#C04A00',
+  cardHover: '#FFF7ED',
+  numberBg: '#C04A00',
+};
+const colorSchemes = [orangeScheme, orangeScheme, orangeScheme];
+---
+
+<BaseLayout
+  title="Dairy ERP & Supply Chain Software Products | Vasista"
+  description="Explore Vasista's three dairy software product lines: Procurement (Daily P & I), Plant Operations Cloud ERP (Milkosoft), and Sales & Distribution (Daily Orders)."
+>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO HEADER
+  ════════════════════════════════════════════════ -->
+  <section class="products-hero">
+    <div class="container-site">
+      <div class="products-hero-inner">
+        <span class="eyebrow-pill">Product Suite</span>
+        <h1 class="text-hero products-h1">
+          Complete software suite<br/>
+          for the modern <span class="gradient-word">dairy supply chain</span>
+        </h1>
+        <p class="products-hero-desc">
+          Deploy end-to-end cloud ERP across procurement, processing plants, and distribution — or adopt standalone mobile modules that integrate with SAP, Tally, weighing scales, and banking gateways.
+        </p>
+        <div class="products-hero-nav">
+          {PRODUCT_HUBS.map((hub, i) => (
+            <a href={`#product-${hub.slug}`} class="products-nav-chip" style={`--chip-color: ${colorSchemes[i].badgeText}; --chip-bg: ${colorSchemes[i].badgeBg}; --chip-border: ${colorSchemes[i].badgeBorder};`}>
+              {hub.badge}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       PRODUCT SECTIONS — one per product line
+  ════════════════════════════════════════════════ -->
+  {PRODUCT_HUBS.map((hub, idx) => {
+    const modules = getModulesByLine(hub.lineId);
+    const sc = colorSchemes[idx % colorSchemes.length];
+    const isEven = idx % 2 === 0;
+    return (
+      <section
+        id={`product-${hub.slug}`}
+        class="product-section"
+        style={`background: ${sc.band}; border-top: 1px solid ${sc.border};`}
+      >
+        <div class="container-site">
+
+          <!-- Product intro: 2-col layout -->
+          <div class={`product-intro ${isEven ? '' : 'product-intro-reversed'}`}>
+
+            <!-- Text side -->
+            <div class="product-text">
+              <span
+                class="product-badge"
+                style={`background: ${sc.badgeBg}; border-color: ${sc.badgeBorder}; color: ${sc.badgeText};`}
+              >
+                {hub.badge}
+              </span>
+              <h2 class="text-section product-name">{hub.navName}</h2>
+              <p class="product-intro-body">{hub.introBody}</p>
+
+              <!-- Benefits list -->
+              <ul class="product-benefits">
+                {hub.benefits.slice(0, 4).map((b) => (
+                  <li class="product-benefit-item">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true" style={`color: ${sc.badgeText};`}><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="product-ctas">
+                <a href={`/${hub.slug}/`} class="btn-primary">
+                  Explore {hub.badge}
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+                </a>
+                <a href="/contact/#demo-form-card" class="btn-secondary">Schedule a Demo</a>
+              </div>
+            </div>
+
+            <!-- Visual side -->
+            <div class="product-visual">
+              <div class="product-visual-frame" style={`border-color: ${sc.border};`}>
+                <div class="product-visual-chrome" style={`background: ${sc.badgeBg}; border-bottom: 1px solid ${sc.border};`}>
+                  <div class="browser-dots">
+                    <span style="background:#FF5F57;"></span>
+                    <span style="background:#FEBC2E;"></span>
+                    <span style="background:#28C840;"></span>
+                  </div>
+                  <div class="browser-url-pill">
+                    <svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    app.vasista.in
+                  </div>
+                </div>
+                <div class="product-screenshot-wrap">
+                  <SmartImage
+                    src={hub.heroImage}
+                    alt={hub.heroImageAlt}
+                    class="product-screenshot"
+                  />
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Module card grid -->
+          <div class="modules-section">
+            <div class="modules-header">
+              <p class="section-label" style={`color: ${sc.badgeText};`}>
+                {modules.length} modules included
+              </p>
+              <h3 class="modules-heading">Everything in {hub.badge}</h3>
+            </div>
+
+            <div class="modules-grid">
+              {modules.map((mod, mi) => (
+                <a href={`/${mod.slug}/`} class="module-card" style={`--card-hover-bg: ${sc.cardHover}; --card-accent: ${sc.badgeText}; --card-num-bg: ${sc.numberBg};`}>
+                  <div class="module-num">{String(mi + 1).padStart(2, '0')}</div>
+                  <div class="module-body">
+                    <h4 class="module-title">{mod.navLabel}</h4>
+                    <p class="module-subtitle">{mod.subtitle}</p>
+                  </div>
+                  <svg class="module-arrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+                </a>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- ═══════════════════════════════════════════════
+       BOTTOM CTA
+  ════════════════════════════════════════════════ -->
+  <section class="products-cta-band">
+    <div class="container-site products-cta-inner">
+      <div>
+        <p class="section-label">Ready to get started?</p>
+        <h2 class="text-section products-cta-heading">
+          Talk to a dairy technology specialist
+        </h2>
+        <p class="products-cta-sub">
+          No generic demos — we walk you through the exact modules relevant to your dairy, co-operative, or distribution network.
+        </p>
+      </div>
+      <div class="products-cta-btns">
+        <a href="/contact/" class="btn-primary">
+          Schedule a Demo
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+        </a>
+        <a href="/about-vasista/" class="btn-secondary">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+/* ── Hero ───────────────────────────────────────── */
+.products-hero {
+  background: #FFFFFF;
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.products-hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 56rem;
+  align-items: flex-start;
+}
+.products-h1 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.875rem, 3.5vw, 2.875rem);
+}
+.products-hero-desc {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink-secondary);
+  max-width: 42rem;
+  margin: 0;
+}
+.products-hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+.products-nav-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--chip-color);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.products-nav-chip:hover { opacity: 0.8; transform: translateY(-1px); }
+
+/* ── Product section ────────────────────────────── */
+.product-section {
+  padding: 5rem 0 4.5rem;
+}
+@media (min-width: 768px) {
+  .product-section { padding: 6.5rem 0 5.5rem; }
+}
+
+/* Two-col intro */
+.product-intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+@media (min-width: 1024px) {
+  .product-intro { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .product-intro-reversed .product-text { order: 2; }
+  .product-intro-reversed .product-visual { order: 1; }
+}
+
+.product-text { display: flex; flex-direction: column; gap: 1.25rem; }
+.product-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3125rem 0.875rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+.product-name { margin: 0; }
+.product-intro-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+.product-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.product-benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.55;
+}
+.product-benefit-item svg { flex-shrink: 0; margin-top: 0.1875rem; }
+.product-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+
+/* Visual frame */
+.product-visual {}
+.product-visual-frame {
+  border: 1px solid;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-screenshot);
+}
+.product-visual-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6875rem 1rem;
+}
+.browser-dots { display: flex; gap: 0.3125rem; }
+.browser-dots span {
+  width: 0.625rem; height: 0.625rem;
+  border-radius: 50%; display: block;
+}
+.browser-url-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: var(--radius-full);
+  padding: 0.1875rem 0.625rem;
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+}
+/* Fixed-height screenshot container */
+.product-screenshot-wrap {
+  height: 340px;
+  overflow: hidden;
+}
+.product-screenshot {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ── Module grid ─────────────────────────────────── */
+.modules-section { margin-top: 1rem; }
+.modules-header { margin-bottom: 1.5rem; }
+.modules-heading {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  margin: 0.4rem 0 0;
+}
+.modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) { .modules-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .modules-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.module-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.375rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  position: relative;
+}
+.module-card:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--card-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+.module-card:hover .module-arrow { opacity: 1; transform: translateX(2px); }
+.module-num {
+  flex-shrink: 0;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: var(--radius-sm);
+  background: var(--card-num-bg);
+  color: #FFFFFF;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  margin-top: 0.0625rem;
+}
+.module-body { flex: 1; min-width: 0; }
+.module-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0;
+  line-height: 1.4;
+}
+.module-subtitle {
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+  margin: 0.3rem 0 0;
+}
+.module-arrow {
+  flex-shrink: 0;
+  color: var(--card-accent);
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease;
+  margin-top: 0.1875rem;
+}
+
+/* ── Bottom CTA band ─────────────────────────────── */
+.products-cta-band {
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 60%, #FED7AA 100%);
+  border-top: 1px solid var(--color-brand-border);
+  padding: 5rem 0;
+}
+.products-cta-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+@media (min-width: 1024px) {
+  .products-cta-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+  }
+}
+.products-cta-heading { margin: 0.5rem 0 0; max-width: 32rem; }
+.products-cta-sub {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  max-width: 36rem;
+  margin: 0.75rem 0 0;
+}
+.products-cta-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+</style>
